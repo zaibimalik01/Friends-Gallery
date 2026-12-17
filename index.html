@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friends Gallery — سب کی فائلیں ایک جگہ</title>
+<meta name="description" content="Documents, books, PDF, pics aur videos upload karein aur sab doston ke saath share karein — baghair kisi account ke.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="badge">📂 Friends Gallery</div>
+  <h1>سب کی فائلیں، ایک ہی جگہ</h1>
+  <p>Documents, books, PDF, pics aur videos upload karein — jo bhi upload hoga, sab doston ko yahin nazar aayega. Koi account nahi chahiye.</p>
+</header>
+
+<main>
+  <section class="card upload-card">
+    <div id="setupNotice" class="setup" hidden>
+      ⚙️ <b>Setup baqi hai:</b> storage connect karne ke liye <code>script.js</code> mein Supabase URL aur anon key lagani hai (SETUP.md dekhein). Tab tak upload band hai.
+    </div>
+    <label class="name-label" for="uploader">آپ کا نام (Your name)</label>
+    <input id="uploader" type="text" placeholder="Masalan: Malik Zada" maxlength="40">
+    <div id="drop" class="drop">
+      <div class="drop-icon">☁️</div>
+      <p><b>File yahan drop karein</b> ya click karke chunein</p>
+      <small>PDF, books, documents, pics, videos — sab chalega</small>
+      <input id="fileInput" type="file" multiple hidden>
+    </div>
+    <div id="progress" class="progress" hidden><div id="bar"></div></div>
+    <p id="status" class="status"></p>
+  </section>
+
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="🔍 تلاش کریں / Search...">
+    <div class="filters">
+      <button data-f="all" class="active">سب</button>
+      <button data-f="image">🖼️ Pics</button>
+      <button data-f="video">🎬 Videos</button>
+      <button data-f="pdf">📕 PDF / Books</button>
+      <button data-f="doc">📄 Documents</button>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery"></section>
+  <p id="empty" class="empty" hidden>Abhi koi file nahi hai. Pehli file aap upload karein! 🌙</p>
+</main>
+
+<footer>Friends Gallery <span>•</span> Made with ❤️ by <b>Malik Zada</b></footer>
+<script src="script.js"></script>
+</body>
+</html>
