@@ -20,6 +20,7 @@ function kindOf(name, type) {
   if (/\.pdf$/i.test(name)) return "pdf";
   return "doc";
 }
+const displayName = u => (!u || u.trim()==="Friend") ? "Malik Zada" : u;
 const icons = { image: "🖼️", video: "🎬", pdf: "📕", doc: "📄" };
 const fmtSize = b => !b ? "" : b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
 
@@ -59,7 +60,7 @@ function render() {
   const q = $("search").value.trim().toLowerCase();
   const list = items.filter(it =>
     (filter === "all" || kindOf(it.name, it.type) === filter) &&
-    (!q || (it.name + " " + (it.uploader || "")).toLowerCase().includes(q)));
+    (!q || (it.name + " " + displayName(it.uploader)).toLowerCase().includes(q)));
   $("empty").hidden = list.length > 0;
   $("gallery").innerHTML = list.map((it,i) => {
     const k = kindOf(it.name, it.type);
@@ -67,7 +68,7 @@ function render() {
     const readLabel = k==="pdf" ? "📖 Read" : k==="video" ? "▶ Play" : k==="image" ? "🖼️ View" : "👁️ Preview";
     return `<article class="item"><div class="thumb" data-open="${items.indexOf(it)}">${coverHtml(it,k)}</div>
       <div class="meta"><div class="fname">${escapeHtml(it.name)}</div>
-      <div class="who">👤 ${escapeHtml(it.uploader || "Friend")} ${when ? "• " + when : ""} ${it.size ? "• " + fmtSize(it.size) : ""}</div></div>
+      <div class="who">👤 ${escapeHtml(displayName(it.uploader))} ${when ? "• " + when : ""} ${it.size ? "• " + fmtSize(it.size) : ""}</div></div>
       <div class="actions"><button class="read" data-open="${items.indexOf(it)}">${readLabel}</button>
       <a class="dl" href="${it.url}" download target="_blank" rel="noopener">⬇ Download</a></div></article>`;
   }).join("");
@@ -165,7 +166,7 @@ $("pdfZoomOut").onclick=()=>{ pdfScale=Math.max(0.6,pdfScale-0.2); showPdfPage()
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 async function upload(file) {
-  const uploader = $("uploader").value.trim() || "Friend";
+  const uploader = $("uploader").value.trim() || "Malik Zada";
   localStorage.setItem("uploader", uploader);
   const safe = file.name.replace(/[^\w.\-]+/g, "_");
   const path = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "-" + safe;
@@ -212,5 +213,5 @@ document.querySelectorAll(".filters button").forEach(b => b.onclick = () => {
   document.querySelectorAll(".filters button").forEach(x => x.classList.remove("active"));
   b.classList.add("active"); filter = b.dataset.f; render();
 });
-$("uploader").value = localStorage.getItem("uploader") || "";
+const savedName = localStorage.getItem("uploader"); $("uploader").value = (!savedName || savedName.trim()==="Friend") ? "Malik Zada" : savedName;
 load();
