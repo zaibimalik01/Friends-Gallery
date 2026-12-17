@@ -1,42 +1,57 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Friends Gallery — سب کی فائلیں ایک جگہ</title>
-<meta name="description" content="Documents, books, PDF, pics aur videos upload karein aur sab doston ke saath share karein — baghair kisi account ke.">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Friends Gallery — Share Files With Friends</title>
+<meta name="description" content="Upload documents, books, PDFs, photos and videos and share them with your friends. No account needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <div class="badge">📂 Friends Gallery</div>
-  <h1>سب کی فائلیں، ایک ہی جگہ</h1>
-  <p>Documents, books, PDF, pics aur videos upload karein — jo bhi upload hoga, sab doston ko yahin nazar aayega. Koi account nahi chahiye.</p>
+  <nav class="topbar">
+    <div class="logo"><span class="logo-mark">FG</span> Friends Gallery</div>
+    <div class="topbar-note">No account needed</div>
+  </nav>
+  <div class="hero">
+    <div class="badge">📂 Shared space for friends</div>
+    <h1>All our files, in one beautiful place</h1>
+    <p>Upload documents, books, PDFs, photos and videos — everything you share appears here for all your friends to see and download.</p>
+    <div class="hero-stats">
+      <span>📄 Documents</span><span>📚 Books &amp; PDFs</span><span>🖼️ Photos</span><span>🎬 Videos</span>
+    </div>
+  </div>
 </header>
 
 <main>
   <section class="card upload-card">
     <div id="setupNotice" class="setup" hidden>
-      ⚙️ <b>Setup baqi hai:</b> storage connect karne ke liye <code>script.js</code> mein Supabase URL aur anon key lagani hai (SETUP.md dekhein). Tab tak upload band hai.
+      ⚙️ <b>Setup pending:</b> storage is not connected yet. Uploads are paused for now.
     </div>
-    <label class="name-label" for="uploader">آپ کا نام (Your name)</label>
-    <input id="uploader" type="text" placeholder="Masalan: Malik Zada" maxlength="40">
-    <div id="drop" class="drop">
+    <label class="name-label" for="uploader">Your name</label>
+    <input id="uploader" type="text" placeholder="e.g. Malik Zada" maxlength="40" autocomplete="name">
+    <div id="drop" class="drop" role="button" tabindex="0" aria-label="Upload files">
       <div class="drop-icon">☁️</div>
-      <p><b>File yahan drop karein</b> ya click karke chunein</p>
-      <small>PDF, books, documents, pics, videos — sab chalega</small>
+      <p><b>Drop your files here</b> or click to choose</p>
+      <small>PDFs, books, documents, photos and videos — everything works</small>
+      <span class="browse-btn">Browse files</span>
       <input id="fileInput" type="file" multiple hidden>
     </div>
     <div id="progress" class="progress" hidden><div id="bar"></div></div>
-    <p id="status" class="status"></p>
+    <p id="status" class="status" aria-live="polite"></p>
   </section>
 
   <section class="toolbar">
-    <input id="search" type="search" placeholder="🔍 تلاش کریں / Search...">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="search" type="search" placeholder="Search files or uploader...">
+    </div>
     <div class="filters">
-      <button data-f="all" class="active">سب</button>
-      <button data-f="image">🖼️ Pics</button>
+      <button data-f="all" class="active">All</button>
+      <button data-f="image">🖼️ Photos</button>
       <button data-f="video">🎬 Videos</button>
       <button data-f="pdf">📕 PDF / Books</button>
       <button data-f="doc">📄 Documents</button>
@@ -44,7 +59,7 @@
   </section>
 
   <section id="gallery" class="gallery"></section>
-  <p id="empty" class="empty" hidden>Abhi koi file nahi hai. Pehli file aap upload karein! 🌙</p>
+  <p id="empty" class="empty" hidden>No files yet. Be the first to upload something! 🌙</p>
 </main>
 
 <footer>Friends Gallery <span>•</span> Made with ❤️ by <b>Malik Zada</b></footer>

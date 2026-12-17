@@ -1,7 +1,6 @@
-// ===== Storage setup (SETUP.md dekhein) =====
-// Supabase project banane ke baad ye do values yahan lagayein:
-const SUPABASE_URL = "https://rxxhxnlnjpavssvoffmu.supabase.co";       // masalan https://abcdefgh.supabase.co
-const SUPABASE_ANON_KEY = "sb_publishable_MIbB73lMqvXBJCOy7sByJw_HrLgherd";  // Project Settings > API > anon public key
+// ===== Storage setup =====
+const SUPABASE_URL = "https://rxxhxnlnjpavssvoffmu.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_MIbB73lMqvXBJCOy7sByJw_HrLgherd";
 const BUCKET = "uploads";
 const TABLE = "shared_files";
 // ============================================
@@ -44,17 +43,17 @@ function render() {
     const thumb = k === "image" ? `<img src="${it.url}" alt="" loading="lazy">`
       : k === "video" ? `<video src="${it.url}" controls preload="metadata"></video>`
       : icons[k];
-    const when = it.created_at ? new Date(it.created_at).toLocaleDateString("ur-PK") : "";
+    const when = it.created_at ? new Date(it.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}) : "";
     return `<article class="item"><div class="thumb">${thumb}</div>
       <div class="meta"><div class="fname">${escapeHtml(it.name)}</div>
-      <div class="who">👤 ${escapeHtml(it.uploader || "Dost")} ${when ? "• " + when : ""} ${it.size ? "• " + fmtSize(it.size) : ""}</div></div>
+      <div class="who">👤 ${escapeHtml(it.uploader || "Friend")} ${when ? "• " + when : ""} ${it.size ? "• " + fmtSize(it.size) : ""}</div></div>
       <a class="dl" href="${it.url}" download target="_blank" rel="noopener">⬇ Download</a></article>`;
   }).join("");
 }
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 async function upload(file) {
-  const uploader = $("uploader").value.trim() || "Dost";
+  const uploader = $("uploader").value.trim() || "Friend";
   localStorage.setItem("uploader", uploader);
   const safe = file.name.replace(/[^\w.\-]+/g, "_");
   const path = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "-" + safe;
@@ -63,29 +62,29 @@ async function upload(file) {
     headers: { ...headers(), "Content-Type": file.type || "application/octet-stream", "x-upsert": "false" },
     body: file
   });
-  if (!up.ok) throw new Error("Upload fail: " + up.status);
+  if (!up.ok) throw new Error("Upload failed: " + up.status);
   const url = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${path}`;
   const ins = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`, {
     method: "POST",
     headers: { ...headers(), "Content-Type": "application/json", Prefer: "return=minimal" },
     body: JSON.stringify({ name: file.name, uploader, url, type: file.type, size: file.size })
   });
-  if (!ins.ok) throw new Error("List save fail: " + ins.status);
+  if (!ins.ok) throw new Error("Could not save to the list: " + ins.status);
 }
 
 async function handleFiles(files) {
-  if (!configured) { $("status").textContent = "⚙️ Pehle storage setup karein (SETUP.md)."; return; }
+  if (!configured) { $("status").textContent = "⚙️ Storage setup is pending. Uploads are paused."; return; }
   const arr = [...files];
   if (!arr.length) return;
   $("progress").hidden = false;
   let done = 0;
   for (const f of arr) {
-    $("status").textContent = `⏳ Upload ho raha hai: ${f.name} (${done + 1}/${arr.length})`;
+    $("status").textContent = `⏳ Uploading: ${f.name} (${done + 1}/${arr.length})`;
     try { await upload(f); } catch (e) { $("status").textContent = "❌ " + f.name + " — " + e.message; }
     done++;
     $("bar").style.width = Math.round(done / arr.length * 100) + "%";
   }
-  $("status").textContent = "✅ Upload ho gaya! Ab sab doston ko nazar aayega.";
+  $("status").textContent = "✅ Upload complete! Your friends can see it now.";
   setTimeout(() => { $("progress").hidden = true; $("bar").style.width = "0"; }, 1200);
   load();
 }
