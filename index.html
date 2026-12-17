@@ -63,6 +63,23 @@
 </main>
 
 <footer>Friends Gallery <span>•</span> Made with ❤️ by <b>Malik Zada</b></footer>
+<div id="viewer" class="viewer" hidden>
+  <div class="viewer-backdrop" data-close></div>
+  <div class="viewer-box" role="dialog" aria-modal="true">
+    <div class="viewer-head"><div class="viewer-title" id="viewerTitle"></div>
+      <div class="viewer-actions"><a id="viewerDownload" class="vbtn gold" download target="_blank" rel="noopener">⬇ Download</a>
+      <button id="viewerClose" class="vbtn" aria-label="Close">✕</button></div></div>
+    <div id="viewerBody" class="viewer-body"></div>
+    <div id="pdfBar" class="pdf-bar" hidden>
+      <button id="pdfPrev" class="vbtn">◀ Prev</button>
+      <span id="pdfPageInfo"></span>
+      <button id="pdfNext" class="vbtn">Next ▶</button>
+      <button id="pdfZoomOut" class="vbtn">−</button>
+      <button id="pdfZoomIn" class="vbtn">+</button>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
