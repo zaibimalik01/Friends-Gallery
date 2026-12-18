@@ -18,18 +18,22 @@ function kindOf(name, type) {
   if ((type || "").startsWith("image/")) return "image";
   if ((type || "").startsWith("video/")) return "video";
   if (/\.pdf$/i.test(name)) return "pdf";
+  if (/\.(jpe?g|png|gif|webp|bmp|svg|avif|heic)$/i.test(name)) return "image";
+  if (/\.(mp4|webm|mov|m4v|ogv)$/i.test(name)) return "video";
   return "doc";
 }
 const displayName = u => (!u || u.trim()==="Friend") ? "Malik Zada" : u;
 const icons = { image: "🖼️", video: "🎬", pdf: "📕", doc: "📄" };
 const fmtSize = b => !b ? "" : b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
 
+let loadFailed = false;
 async function load() {
   if (!configured) { $("setupNotice").hidden = false; render(); return; }
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=*&order=created_at.desc`, { headers: headers() });
-    items = r.ok ? await r.json() : [];
-  } catch (e) { items = []; }
+    if (!r.ok) throw new Error(r.status);
+    items = await r.json(); loadFailed = false;
+  } catch (e) { loadFailed = true; }
   render();
 }
 
@@ -49,9 +53,9 @@ const prettyTitle=n=>n.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").trim();
 
 function coverHtml(it,k){
   const ext=extOf(it.name), st=docStyles[ext]||{icon:"📄",label:(ext||"FILE").toUpperCase(),cls:"cover-text"};
-  if(k==="image") return `<img src="${it.url}" alt="" loading="lazy"><span class="badge-type">PHOTO</span>`;
-  if(k==="video") return `<video src="${it.url}#t=0.5" preload="metadata" muted playsinline></video><span class="play-btn">▶</span><span class="badge-type">VIDEO</span>`;
-  if(k==="pdf") return `<div class="book-cover ${st.cls}"><div class="book-spine"></div><canvas class="pdf-thumb" data-url="${it.url}"></canvas>
+  if(k==="image") return `<img src="${escapeHtml(it.url)}" alt="" loading="lazy"><span class="badge-type">PHOTO</span>`;
+  if(k==="video") return `<video src="${escapeHtml(it.url)}#t=0.5" preload="metadata" muted playsinline></video><span class="play-btn">▶</span><span class="badge-type">VIDEO</span>`;
+  if(k==="pdf") return `<div class="book-cover ${st.cls}"><div class="book-spine"></div><canvas class="pdf-thumb" data-url="${escapeHtml(it.url)}"></canvas>
     <div class="book-fallback"><div class="book-icon">${st.icon}</div><div class="book-title">${escapeHtml(prettyTitle(it.name))}</div><div class="book-label">${st.label}</div></div></div><span class="badge-type">PDF</span>`;
   return `<div class="doc-cover ${st.cls}"><div class="doc-icon">${st.icon}</div><div class="doc-title">${escapeHtml(prettyTitle(it.name))}</div><div class="doc-label">${st.label}</div></div><span class="badge-type">${st.label}</span>`;
 }
@@ -62,6 +66,9 @@ function render() {
     (filter === "all" || kindOf(it.name, it.type) === filter) &&
     (!q || (it.name + " " + displayName(it.uploader)).toLowerCase().includes(q)));
   $("empty").hidden = list.length > 0;
+  $("empty").textContent = loadFailed ? "Could not load the gallery. Please check your internet and refresh the page."
+    : items.length ? "No files match your search or filter."
+    : "No files yet. Be the first to upload something! 🌙";
   $("gallery").innerHTML = list.map((it,i) => {
     const k = kindOf(it.name, it.type);
     const when = it.created_at ? new Date(it.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}) : "";
@@ -70,7 +77,7 @@ function render() {
       <div class="meta"><div class="fname">${escapeHtml(it.name)}</div>
       <div class="who">👤 ${escapeHtml(displayName(it.uploader))} ${when ? "• " + when : ""} ${it.size ? "• " + fmtSize(it.size) : ""}</div></div>
       <div class="actions"><button class="read" data-open="${items.indexOf(it)}">${readLabel}</button>
-      <a class="dl" href="${it.url}" download target="_blank" rel="noopener">⬇ Download</a></div></article>`;
+      <a class="dl" href="${escapeHtml(it.url)}" download target="_blank" rel="noopener">⬇ Download</a></div></article>`;
   }).join("");
   document.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>openViewer(items[+el.dataset.open]));
   observePdfThumbs();
@@ -110,8 +117,8 @@ function openViewer(it){
   $("viewerDownload").href=it.url;
   $("pdfBar").hidden = k!=="pdf";
   const body=$("viewerBody"); body.innerHTML="";
-  if(k==="image"){ body.innerHTML=`<img class="view-img" src="${it.url}" alt="">`; }
-  else if(k==="video"){ body.innerHTML=`<video class="view-video" src="${it.url}" controls autoplay playsinline></video>`; }
+  if(k==="image"){ body.innerHTML=`<img class="view-img" src="${escapeHtml(it.url)}" alt="">`; }
+  else if(k==="video"){ body.innerHTML=`<video class="view-video" src="${escapeHtml(it.url)}" controls autoplay playsinline></video>`; }
   else if(k==="pdf"){ body.innerHTML=`<div class="pdf-wrap"><canvas id="pdfCanvas"></canvas><p class="view-note" id="pdfNote">Loading book…</p></div>`; loadPdf(it.url); }
   else if(["txt","md","csv","log"].includes(ext)){
     body.innerHTML=`<p class="view-note">Loading…</p>`;
@@ -121,7 +128,7 @@ function openViewer(it){
   else if(["doc","docx","xls","xlsx","ppt","pptx"].includes(ext)){
     body.innerHTML=`<iframe class="view-frame" src="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(it.url)}"></iframe>`;
   }
-  else if((it.type||"").startsWith("audio/")){ body.innerHTML=`<div class="view-audio">🎵<audio src="${it.url}" controls autoplay></audio></div>`; }
+  else if((it.type||"").startsWith("audio/")){ body.innerHTML=`<div class="view-audio">🎵<audio src="${escapeHtml(it.url)}" controls autoplay></audio></div>`; }
   else { body.innerHTML=`<div class="view-none"><div class="doc-icon">📄</div><p>Preview is not available for this file type.<br>Please use the Download button.</p></div>`; }
 }
 function closeViewer(){
@@ -138,7 +145,7 @@ async function loadPdf(url){
     pdfDoc=await pdfjsLib.getDocument(url).promise;
     showPdfPage();
   }catch(e){
-    $("viewerBody").innerHTML=`<iframe class="view-frame" src="${url}"></iframe>`;
+    $("viewerBody").innerHTML=`<iframe class="view-frame" src="${escapeHtml(url)}"></iframe>`;
     $("pdfBar").hidden=true;
   }
 }
@@ -190,21 +197,24 @@ async function handleFiles(files) {
   const arr = [...files];
   if (!arr.length) return;
   $("progress").hidden = false;
-  let done = 0;
+  let done = 0, failed = 0;
   for (const f of arr) {
     $("status").textContent = `⏳ Uploading: ${f.name} (${done + 1}/${arr.length})`;
-    try { await upload(f); } catch (e) { $("status").textContent = "❌ " + f.name + " — " + e.message; }
+    try { await upload(f); } catch (e) { failed++; $("status").textContent = "❌ " + f.name + " — " + e.message; }
     done++;
     $("bar").style.width = Math.round(done / arr.length * 100) + "%";
   }
-  $("status").textContent = "✅ Upload complete! Your friends can see it now.";
+  $("status").textContent = failed === arr.length ? "❌ Upload failed. Please check your internet and try again."
+    : failed ? `⚠️ ${arr.length - failed} of ${arr.length} files uploaded. ${failed} failed — please try those again.`
+    : "✅ Upload complete! Your friends can see it now.";
   setTimeout(() => { $("progress").hidden = true; $("bar").style.width = "0"; }, 1200);
   load();
 }
 
 const drop = $("drop");
 drop.onclick = () => $("fileInput").click();
-$("fileInput").onchange = e => handleFiles(e.target.files);
+$("fileInput").onchange = e => { handleFiles(e.target.files); e.target.value = ""; };
+drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("fileInput").click(); } });
 ["dragover", "dragenter"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
 drop.addEventListener("drop", e => handleFiles(e.dataTransfer.files));
