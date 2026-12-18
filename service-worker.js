@@ -1,0 +1,6 @@
+const CACHE='friends-gallery-v1';
+const CORE=['./','./index.html','./style.css','./script.js','./manifest.json'];
+const ICONS=['./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);for(const u of CORE){const r=await fetch(u,{cache:'reload'});if(!r.ok)throw new Error('precache '+u+' '+r.status);await c.put(u,r);}await Promise.allSettled(ICONS.map(async u=>{const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r);}));await self.skipWaiting();})());});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const url=new URL(e.request.url);if(url.origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r&&r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});}return r;}).catch(async()=>{const hit=await caches.match(e.request,{ignoreSearch:true});if(hit)return hit;if(e.request.mode==='navigate')return caches.match('./index.html');throw new Error('offline');}));});
