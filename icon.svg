@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0b1026"/><rect x="56" y="56" width="400" height="400" rx="88" fill="#d4af37"/><text x="256" y="300" font-family="Arial,sans-serif" font-size="170" font-weight="800" fill="#14213d" text-anchor="middle">FG</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1026"/><stop offset="1" stop-color="#1d3557"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101a3a"/><stop offset=".55" stop-color="#1b2c52"/><stop offset="1" stop-color="#d49634"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5d67b"/><stop offset="1" stop-color="#b8860b"/>
+    </linearGradient>
+    <clipPath id="photo"><rect x="158" y="104" width="248" height="248" rx="16"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect x="23" y="23" width="466" height="466" rx="56" fill="none" stroke="#d4af37" stroke-opacity=".45" stroke-width="3"/>
+  <g transform="rotate(-9 210 256)">
+    <rect x="74" y="82" width="272" height="348" rx="26" fill="#d4af37"/>
+    <rect x="94" y="102" width="232" height="250" rx="18" fill="#14213d"/>
+  </g>
+  <g transform="rotate(3 282 256)">
+    <rect x="134" y="80" width="296" height="352" rx="28" fill="#f8f3e3"/>
+    <g clip-path="url(#photo)">
+      <rect x="158" y="104" width="248" height="248" fill="url(#sky)"/>
+      <circle cx="338" cy="186" r="36" fill="#f5d67b"/>
+      <polygon points="158,352 238,214 300,286 348,232 406,352" fill="#7a541e"/>
+      <polygon points="158,352 214,276 282,330 330,278 380,336 406,306 406,352" fill="#0b1026"/>
+    </g>
+    <rect x="158" y="104" width="248" height="248" rx="16" fill="none" stroke="#b8860b" stroke-width="4"/>
+  </g>
+  <circle cx="392" cy="392" r="74" fill="url(#gold)" stroke="#ffecaa" stroke-width="4"/>
+  <circle cx="392" cy="392" r="64" fill="none" stroke="#14213d" stroke-opacity=".55" stroke-width="3"/>
+  <text x="392" y="414" font-family="Georgia,'Times New Roman',serif" font-size="62" font-weight="700" fill="#14213d" text-anchor="middle">FG</text>
+</svg>
