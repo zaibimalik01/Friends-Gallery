@@ -2,7 +2,7 @@
   "name": "Friends Gallery",
   "short_name": "Friends Gallery",
   "id": "./",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#000000",
@@ -33,5 +33,18 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ]
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "orientation": "portrait",
+  "categories": [
+    "entertainment",
+    "photo",
+    "productivity"
+  ],
+  "prefer_related_applications": false
 }
