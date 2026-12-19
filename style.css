@@ -307,7 +307,7 @@ body::before{opacity:.9;background-image:none;-webkit-mask-image:none;mask-image
 .cloud::after{width:84px;height:66px;right:28px;top:-28px}
 .c1{top:70px;left:-240px}.c2{top:150px;left:-300px;transform:scale(.75);animation-duration:95s;animation-delay:-40s}.c3{top:42px;left:-260px;transform:scale(.6);animation-duration:80s;animation-delay:-18s}.c4{top:210px;left:-320px;transform:scale(.55);opacity:.7;animation-duration:110s;animation-delay:-70s}
 @keyframes drift{to{transform:translateX(125vw)}}
-.garden{position:absolute;left:0;right:0;bottom:0;width:100%;height:34vh;min-height:210px}
+.garden{position:absolute;left:0;right:0;bottom:0;width:100%;height:42vh;min-height:260px;filter:drop-shadow(0 -6px 18px rgba(20,83,45,.18))}
 header{background:none}
 .logo{color:#12351f;text-shadow:0 1px 0 rgba(255,255,255,.7)}
 .topbar-note{color:#27512f;background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.75)}
@@ -335,4 +335,4 @@ footer b{color:#7a5600}
 .bf .wingR{transform-origin:50px 42px;animation:flapReal .55s ease-in-out infinite alternate}
 @keyframes flapReal{from{transform:scaleX(1) rotate(0deg)}to{transform:scaleX(.38) rotate(2deg)}}
 .bf1{top:58%;width:64px}.bf2{top:66%;width:48px}.bf3{top:50%;width:72px}.bf4{top:72%;width:42px}.bf5{top:62%;width:58px}.bf6{top:44%;width:40px}.bf7{top:78%;width:52px}.bf8{top:55%;width:38px}
-@media(max-width:640px){.bf{opacity:.9}.garden{height:28vh}.sun{width:78px;height:78px}}
+@media(max-width:640px){.bf{opacity:.9}.garden{height:36vh;min-height:230px}.sun{width:78px;height:78px}}
