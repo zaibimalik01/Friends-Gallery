@@ -23,14 +23,24 @@ function kindOf(name, type) {
   return "doc";
 }
 const displayName = u => (!u || u.trim()==="Friend") ? "Malik Zada" : u;
+function avatarInitials(name){
+  const parts = (name || "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "MZ";
+  const letters = parts.map(part => Array.from(part).find(ch => /\p{L}|\p{N}/u.test(ch)) || "");
+  if (parts.length > 1) return (letters[0] + letters[1]).toUpperCase();
+  return Array.from(parts[0]).filter(ch => /\p{L}|\p{N}/u.test(ch)).slice(0, 2).join("").toUpperCase() || "F";
+}
 function avatarHtml(name){
-  const clean = (name || "Friend").trim();
-  const parts = clean.split(/\s+/).filter(Boolean);
-  const initials = ((parts[0]||"F")[0] + (parts.length>1 ? parts[parts.length-1][0] : "")).toUpperCase();
-  let hash = 0; for (const ch of clean) hash = (hash*31 + ch.charCodeAt(0)) % 360;
+  const clean = (name || "Malik Zada").trim() || "Malik Zada";
+  const initials = avatarInitials(clean);
+  let hash = 0; for (const ch of clean.toLowerCase()) hash = (hash*31 + ch.codePointAt(0)) % 360;
   const isMalik = clean.toLowerCase() === "malik zada";
   const style = isMalik ? "" : ` style="--av-h:${hash}"`;
   return `<span class="avatar${isMalik ? " avatar-malik" : ""}"${style} aria-hidden="true"><span class="avatar-initials">${escapeHtml(initials)}</span><span class="avatar-cheek avatar-cheek-l"></span><span class="avatar-cheek avatar-cheek-r"></span><span class="avatar-sparkle">✦</span></span>`;
+}
+function updateAvatarPreview(){
+  const preview = $("avatarPreview");
+  if (preview) preview.innerHTML = avatarHtml($("uploader").value.trim() || "Malik Zada");
 }
 const icons = { image: "🖼️", video: "🎬", pdf: "📕", doc: "📄" };
 const fmtSize = b => !b ? "" : b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
@@ -233,4 +243,6 @@ document.querySelectorAll(".filters button").forEach(b => b.onclick = () => {
   b.classList.add("active"); filter = b.dataset.f; render();
 });
 const savedName = localStorage.getItem("uploader"); $("uploader").value = (!savedName || savedName.trim()==="Friend") ? "Malik Zada" : savedName;
+$("uploader").addEventListener("input", updateAvatarPreview);
+updateAvatarPreview();
 load();
