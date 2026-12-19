@@ -7,7 +7,7 @@
 <meta name="description" content="Upload documents, books, PDFs, photos and videos and share them with your friends. No account needed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,9 +16,10 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
+<div class="butterflies" aria-hidden="true"><span class="bf bf1"><svg viewBox="0 0 64 48"><ellipse class="wing wl" cx="18" cy="16" rx="16" ry="11"/><ellipse class="wing wr" cx="46" cy="16" rx="16" ry="11"/><ellipse class="wing wl2" cx="20" cy="34" rx="13" ry="9"/><ellipse class="wing wr2" cx="44" cy="34" rx="13" ry="9"/><rect x="30" y="8" width="4" height="32" rx="2" fill="#1b1430"/><circle cx="32" cy="7" r="4" fill="#1b1430"/></svg></span><span class="bf bf2"><svg viewBox="0 0 64 48"><ellipse class="wing wl" cx="18" cy="16" rx="16" ry="11"/><ellipse class="wing wr" cx="46" cy="16" rx="16" ry="11"/><ellipse class="wing wl2" cx="20" cy="34" rx="13" ry="9"/><ellipse class="wing wr2" cx="44" cy="34" rx="13" ry="9"/><rect x="30" y="8" width="4" height="32" rx="2" fill="#1b1430"/><circle cx="32" cy="7" r="4" fill="#1b1430"/></svg></span><span class="bf bf3"><svg viewBox="0 0 64 48"><ellipse class="wing wl" cx="18" cy="16" rx="16" ry="11"/><ellipse class="wing wr" cx="46" cy="16" rx="16" ry="11"/><ellipse class="wing wl2" cx="20" cy="34" rx="13" ry="9"/><ellipse class="wing wr2" cx="44" cy="34" rx="13" ry="9"/><rect x="30" y="8" width="4" height="32" rx="2" fill="#1b1430"/><circle cx="32" cy="7" r="4" fill="#1b1430"/></svg></span><span class="bf bf4"><svg viewBox="0 0 64 48"><ellipse class="wing wl" cx="18" cy="16" rx="16" ry="11"/><ellipse class="wing wr" cx="46" cy="16" rx="16" ry="11"/><ellipse class="wing wl2" cx="20" cy="34" rx="13" ry="9"/><ellipse class="wing wr2" cx="44" cy="34" rx="13" ry="9"/><rect x="30" y="8" width="4" height="32" rx="2" fill="#1b1430"/><circle cx="32" cy="7" r="4" fill="#1b1430"/></svg></span><span class="bf bf5"><svg viewBox="0 0 64 48"><ellipse class="wing wl" cx="18" cy="16" rx="16" ry="11"/><ellipse class="wing wr" cx="46" cy="16" rx="16" ry="11"/><ellipse class="wing wl2" cx="20" cy="34" rx="13" ry="9"/><ellipse class="wing wr2" cx="44" cy="34" rx="13" ry="9"/><rect x="30" y="8" width="4" height="32" rx="2" fill="#1b1430"/><circle cx="32" cy="7" r="4" fill="#1b1430"/></svg></span><span class="bf bf6"><svg viewBox="0 0 64 48"><ellipse class="wing wl" cx="18" cy="16" rx="16" ry="11"/><ellipse class="wing wr" cx="46" cy="16" rx="16" ry="11"/><ellipse class="wing wl2" cx="20" cy="34" rx="13" ry="9"/><ellipse class="wing wr2" cx="44" cy="34" rx="13" ry="9"/><rect x="30" y="8" width="4" height="32" rx="2" fill="#1b1430"/><circle cx="32" cy="7" r="4" fill="#1b1430"/></svg></span><span class="bf bf7"><svg viewBox="0 0 64 48"><ellipse class="wing wl" cx="18" cy="16" rx="16" ry="11"/><ellipse class="wing wr" cx="46" cy="16" rx="16" ry="11"/><ellipse class="wing wl2" cx="20" cy="34" rx="13" ry="9"/><ellipse class="wing wr2" cx="44" cy="34" rx="13" ry="9"/><rect x="30" y="8" width="4" height="32" rx="2" fill="#1b1430"/><circle cx="32" cy="7" r="4" fill="#1b1430"/></svg></span><span class="bf bf8"><svg viewBox="0 0 64 48"><ellipse class="wing wl" cx="18" cy="16" rx="16" ry="11"/><ellipse class="wing wr" cx="46" cy="16" rx="16" ry="11"/><ellipse class="wing wl2" cx="20" cy="34" rx="13" ry="9"/><ellipse class="wing wr2" cx="44" cy="34" rx="13" ry="9"/><rect x="30" y="8" width="4" height="32" rx="2" fill="#1b1430"/><circle cx="32" cy="7" r="4" fill="#1b1430"/></svg></span></div>
 <header>
   <nav class="topbar">
     <div class="logo"><span class="logo-mark">FG</span> Friends Gallery</div>
@@ -88,7 +89,7 @@
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'}).catch(()=>{}));}</script>
 </body>
 </html>

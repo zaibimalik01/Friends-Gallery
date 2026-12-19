@@ -1,4 +1,4 @@
-const CACHE='friends-gallery-v6';
+const CACHE='friends-gallery-v7';
 const CORE=['./','./index.html','./style.css','./script.js','./manifest.json'];
 const ICONS=['./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);for(const u of CORE){const r=await fetch(u,{cache:'reload'});if(!r.ok)throw new Error('precache '+u+' '+r.status);await c.put(u,r);}await Promise.allSettled(ICONS.map(async u=>{const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r);}));await self.skipWaiting();})());});
