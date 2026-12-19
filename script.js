@@ -23,6 +23,15 @@ function kindOf(name, type) {
   return "doc";
 }
 const displayName = u => (!u || u.trim()==="Friend") ? "Malik Zada" : u;
+function avatarHtml(name){
+  const clean = (name || "Friend").trim();
+  const parts = clean.split(/\s+/).filter(Boolean);
+  const initials = ((parts[0]||"F")[0] + (parts.length>1 ? parts[parts.length-1][0] : "")).toUpperCase();
+  let hash = 0; for (const ch of clean) hash = (hash*31 + ch.charCodeAt(0)) % 360;
+  const isMalik = clean.toLowerCase() === "malik zada";
+  const style = isMalik ? "" : ` style="--av-h:${hash}"`;
+  return `<span class="avatar${isMalik ? " avatar-malik" : ""}"${style} aria-hidden="true"><span class="avatar-initials">${escapeHtml(initials)}</span><span class="avatar-cheek avatar-cheek-l"></span><span class="avatar-cheek avatar-cheek-r"></span><span class="avatar-sparkle">✦</span></span>`;
+}
 const icons = { image: "🖼️", video: "🎬", pdf: "📕", doc: "📄" };
 const fmtSize = b => !b ? "" : b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
 
@@ -75,7 +84,7 @@ function render() {
     const readLabel = k==="pdf" ? "📖 Read" : k==="video" ? "▶ Play" : k==="image" ? "🖼️ View" : "👁️ Preview";
     return `<article class="item"><div class="thumb" data-open="${items.indexOf(it)}">${coverHtml(it,k)}</div>
       <div class="meta"><div class="fname">${escapeHtml(it.name)}</div>
-      <div class="who">👤 ${escapeHtml(displayName(it.uploader))} ${when ? "• " + when : ""} ${it.size ? "• " + fmtSize(it.size) : ""}</div></div>
+      <div class="who">${avatarHtml(displayName(it.uploader))}<span class="who-text"><span class="who-name">${escapeHtml(displayName(it.uploader))}</span>${when || it.size ? `<span class="who-meta">${when}${when && it.size ? " • " : ""}${it.size ? fmtSize(it.size) : ""}</span>` : ""}</span></div></div>
       <div class="actions"><button class="read" data-open="${items.indexOf(it)}">${readLabel}</button>
       <a class="dl" href="${escapeHtml(it.url)}" download target="_blank" rel="noopener">⬇ Download</a></div></article>`;
   }).join("");
